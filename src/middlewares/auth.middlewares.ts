@@ -18,7 +18,6 @@ export const authMiddlewares = async (
   }
 
   const authHeader = request.headers.authorization;
-  console.log("AUTH HEADER:", authHeader);
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
     reply.code(401).send({ error: "token not found" });
@@ -26,11 +25,9 @@ export const authMiddlewares = async (
   }
 
   const token = authHeader.replace("Bearer ", "");
-  console.log("TOKEN RECEBIDO:", token);
 
   try {
     const decodedToken = await admin.auth().verifyIdToken(token);
-    console.log("TOKEN DECODIFICADO:", decodedToken);
 
     request.userId = decodedToken.uid;
   } catch (error) {

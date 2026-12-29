@@ -7,20 +7,23 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
-    "build": "prisma generate && tsc --noEmit"
+    "build": "prisma generate && tsc --noEmit",
+    "build:lambda": "prisma generate && node scripts/build-lambda.mjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1198.0",
+    "@aws-sdk/s3-request-presigner": "^3.1198.0",
+    "@fastify/aws-lambda": "^6.4.2",
     "@fastify/cors": "^11.1.0",
     "@prisma/client": "^6.18.0",
     "axios": "^1.13.2",
     "dayjs": "^1.11.19",
     "dotenv": "^17.2.3",
     "fastify": "^5.6.1",
-    "firebase": "^12.6.0",
     "firebase-admin": "^13.6.0",
     "zod": "^4.1.12",
     "zod-to-json-schema": "^3.24.6"
@@ -28,6 +31,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.3.2",
     "@types/node": "^24.9.2",
+    "esbuild": "^0.28.2",
     "prisma": "^6.18.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"

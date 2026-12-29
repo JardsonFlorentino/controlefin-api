@@ -19,6 +19,8 @@ const envSchema = z.object({
   FIREBASE_PRIVATE_KEY: z.string().optional(),
 
   CORS_ORIGIN: z.string().default('*'),
+  AWS_S3_BUCKET: z.string().min(1).optional(),
+  AWS_S3_REGION: z.string().min(1).optional(),
 });
 
 const _env = envSchema.safeParse(process.env);

@@ -46,7 +46,7 @@ app.register(cors, {
 });
 
 app.addHook("onRequest", (request, _reply, done) => {
-  console.log("[REQ]", request.method, request.url, "origin=", request.headers.origin);
+  console.log(JSON.stringify({ event: "http_request", method: request.method, url: request.url }));
   done();
 });
 

@@ -5,6 +5,12 @@ import { getHistoricalTransactions } from "../controllers/transactions/getHistor
 import { getTransactions } from "../controllers/transactions/getTransactions.controller";
 import { getTransactionsSummary } from "../controllers/transactions/getTransactionsSummary.controller";
 import { payTransaction } from "../controllers/transactions/payTransaction.controller";
+import {
+  confirmTransactionReceipt,
+  createTransactionReceiptUploadUrl,
+  deleteTransactionReceipt,
+  getTransactionReceiptUrl,
+} from "../controllers/transactions/receiptTransaction.controller";
 import { updateTransaction } from "../controllers/transactions/updateTransaction.controller";
 import { authMiddlewares } from "../middlewares/auth.middlewares";
 
@@ -18,4 +24,8 @@ export default async function transactionRoutes(fastify: FastifyInstance) {
   fastify.delete("/:id", deleteTransaction);
   fastify.put("/:id", updateTransaction);
   fastify.patch("/:id/pay", payTransaction);
+  fastify.post("/:id/receipt/upload-url", createTransactionReceiptUploadUrl);
+  fastify.patch("/:id/receipt", confirmTransactionReceipt);
+  fastify.get("/:id/receipt/url", getTransactionReceiptUrl);
+  fastify.delete("/:id/receipt", deleteTransactionReceipt);
 }

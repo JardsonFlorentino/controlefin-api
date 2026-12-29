@@ -811,7 +811,9 @@ export const TransactionScalarFieldEnum = {
   creditCardId: 'creditCardId',
   bankAccountId: 'bankAccountId',
   destinationBankAccountId: 'destinationBankAccountId',
-  isTransfer: 'isTransfer'
+  isTransfer: 'isTransfer',
+  receiptKey: 'receiptKey',
+  receiptName: 'receiptName'
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]

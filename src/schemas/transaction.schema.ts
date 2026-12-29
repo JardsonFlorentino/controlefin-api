@@ -50,6 +50,21 @@ export const deleteTransactionSchema = z.object({
   id: z.string().uuid("Invalid transaction ID"),
 });
 
+export const receiptUploadUrlSchema = z.object({
+  fileName: z.string().trim().min(1, "File name is required").max(180),
+  contentType: z.enum(["image/jpeg", "image/png", "image/webp", "application/pdf"]),
+  fileSize: z
+    .number()
+    .int()
+    .positive("File size must be positive")
+    .max(5 * 1024 * 1024, "File size must not exceed 5 MB"),
+});
+
+export const confirmReceiptSchema = z.object({
+  receiptKey: z.string().min(1, "Receipt key is required").max(512),
+  receiptName: z.string().trim().min(1, "Receipt name is required").max(180),
+});
+
 export type GetHistoricalTransactionsQuery = z.infer<typeof getHistoricalTransactionsSchema>;
 export type GetTransactionsQuery = z.infer<typeof getTransactionsSchema>;
 export type GetTransactionsSummaryQuery = z.infer<typeof getTransactionsSummarySchema>;

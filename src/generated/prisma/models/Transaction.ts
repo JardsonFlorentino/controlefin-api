@@ -58,6 +58,8 @@ export type TransactionMinAggregateOutputType = {
   bankAccountId: string | null
   destinationBankAccountId: string | null
   isTransfer: boolean | null
+  receiptKey: string | null
+  receiptName: string | null
 }
 
 export type TransactionMaxAggregateOutputType = {
@@ -81,6 +83,8 @@ export type TransactionMaxAggregateOutputType = {
   bankAccountId: string | null
   destinationBankAccountId: string | null
   isTransfer: boolean | null
+  receiptKey: string | null
+  receiptName: string | null
 }
 
 export type TransactionCountAggregateOutputType = {
@@ -104,6 +108,8 @@ export type TransactionCountAggregateOutputType = {
   bankAccountId: number
   destinationBankAccountId: number
   isTransfer: number
+  receiptKey: number
+  receiptName: number
   _all: number
 }
 
@@ -141,6 +147,8 @@ export type TransactionMinAggregateInputType = {
   bankAccountId?: true
   destinationBankAccountId?: true
   isTransfer?: true
+  receiptKey?: true
+  receiptName?: true
 }
 
 export type TransactionMaxAggregateInputType = {
@@ -164,6 +172,8 @@ export type TransactionMaxAggregateInputType = {
   bankAccountId?: true
   destinationBankAccountId?: true
   isTransfer?: true
+  receiptKey?: true
+  receiptName?: true
 }
 
 export type TransactionCountAggregateInputType = {
@@ -187,6 +197,8 @@ export type TransactionCountAggregateInputType = {
   bankAccountId?: true
   destinationBankAccountId?: true
   isTransfer?: true
+  receiptKey?: true
+  receiptName?: true
   _all?: true
 }
 
@@ -297,6 +309,8 @@ export type TransactionGroupByOutputType = {
   bankAccountId: string | null
   destinationBankAccountId: string | null
   isTransfer: boolean
+  receiptKey: string | null
+  receiptName: string | null
   _count: TransactionCountAggregateOutputType | null
   _avg: TransactionAvgAggregateOutputType | null
   _sum: TransactionSumAggregateOutputType | null
@@ -343,6 +357,8 @@ export type TransactionWhereInput = {
   bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
+  receiptKey?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"Transaction"> | string | null
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   creditCard?: Prisma.XOR<Prisma.CreditCardNullableScalarRelationFilter, Prisma.CreditCardWhereInput> | null
   bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
@@ -370,6 +386,8 @@ export type TransactionOrderByWithRelationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   destinationBankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   isTransfer?: Prisma.SortOrder
+  receiptKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
   creditCard?: Prisma.CreditCardOrderByWithRelationInput
   bankAccount?: Prisma.BankAccountOrderByWithRelationInput
@@ -400,6 +418,8 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
+  receiptKey?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"Transaction"> | string | null
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   creditCard?: Prisma.XOR<Prisma.CreditCardNullableScalarRelationFilter, Prisma.CreditCardWhereInput> | null
   bankAccount?: Prisma.XOR<Prisma.BankAccountNullableScalarRelationFilter, Prisma.BankAccountWhereInput> | null
@@ -427,6 +447,8 @@ export type TransactionOrderByWithAggregationInput = {
   bankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   destinationBankAccountId?: Prisma.SortOrderInput | Prisma.SortOrder
   isTransfer?: Prisma.SortOrder
+  receiptKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptName?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TransactionCountOrderByAggregateInput
   _avg?: Prisma.TransactionAvgOrderByAggregateInput
   _max?: Prisma.TransactionMaxOrderByAggregateInput
@@ -458,6 +480,8 @@ export type TransactionScalarWhereWithAggregatesInput = {
   bankAccountId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   destinationBankAccountId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   isTransfer?: Prisma.BoolWithAggregatesFilter<"Transaction"> | boolean
+  receiptKey?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  receiptName?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
 }
 
 export type TransactionCreateInput = {
@@ -477,6 +501,8 @@ export type TransactionCreateInput = {
   currentInstallment?: number
   installmentGroupId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
   category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
   bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
@@ -504,6 +530,8 @@ export type TransactionUncheckedCreateInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionUpdateInput = {
@@ -523,6 +551,8 @@ export type TransactionUpdateInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
   creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
@@ -550,6 +580,8 @@ export type TransactionUncheckedUpdateInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionCreateManyInput = {
@@ -573,6 +605,8 @@ export type TransactionCreateManyInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionUpdateManyMutationInput = {
@@ -592,6 +626,8 @@ export type TransactionUpdateManyMutationInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUncheckedUpdateManyInput = {
@@ -615,6 +651,8 @@ export type TransactionUncheckedUpdateManyInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionListRelationFilter = {
@@ -648,6 +686,8 @@ export type TransactionCountOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   destinationBankAccountId?: Prisma.SortOrder
   isTransfer?: Prisma.SortOrder
+  receiptKey?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type TransactionAvgOrderByAggregateInput = {
@@ -677,6 +717,8 @@ export type TransactionMaxOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   destinationBankAccountId?: Prisma.SortOrder
   isTransfer?: Prisma.SortOrder
+  receiptKey?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type TransactionMinOrderByAggregateInput = {
@@ -700,6 +742,8 @@ export type TransactionMinOrderByAggregateInput = {
   bankAccountId?: Prisma.SortOrder
   destinationBankAccountId?: Prisma.SortOrder
   isTransfer?: Prisma.SortOrder
+  receiptKey?: Prisma.SortOrder
+  receiptName?: Prisma.SortOrder
 }
 
 export type TransactionSumOrderByAggregateInput = {
@@ -913,6 +957,8 @@ export type TransactionCreateWithoutBankAccountInput = {
   currentInstallment?: number
   installmentGroupId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
   category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
   destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
@@ -938,6 +984,8 @@ export type TransactionUncheckedCreateWithoutBankAccountInput = {
   creditCardId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionCreateOrConnectWithoutBankAccountInput = {
@@ -967,6 +1015,8 @@ export type TransactionCreateWithoutDestinationBankAccountInput = {
   currentInstallment?: number
   installmentGroupId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
   category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
   bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
@@ -992,6 +1042,8 @@ export type TransactionUncheckedCreateWithoutDestinationBankAccountInput = {
   creditCardId?: string | null
   bankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionCreateOrConnectWithoutDestinationBankAccountInput = {
@@ -1044,6 +1096,8 @@ export type TransactionScalarWhereInput = {
   bankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   destinationBankAccountId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   isTransfer?: Prisma.BoolFilter<"Transaction"> | boolean
+  receiptKey?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  receiptName?: Prisma.StringNullableFilter<"Transaction"> | string | null
 }
 
 export type TransactionUpsertWithWhereUniqueWithoutDestinationBankAccountInput = {
@@ -1079,6 +1133,8 @@ export type TransactionCreateWithoutCreditCardInput = {
   currentInstallment?: number
   installmentGroupId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
   category: Prisma.CategoryCreateNestedOneWithoutTransactionsInput
   bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
   destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
@@ -1104,6 +1160,8 @@ export type TransactionUncheckedCreateWithoutCreditCardInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionCreateOrConnectWithoutCreditCardInput = {
@@ -1149,6 +1207,8 @@ export type TransactionCreateWithoutCategoryInput = {
   currentInstallment?: number
   installmentGroupId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
   creditCard?: Prisma.CreditCardCreateNestedOneWithoutTransactionsInput
   bankAccount?: Prisma.BankAccountCreateNestedOneWithoutTransactionsInput
   destinationBankAccount?: Prisma.BankAccountCreateNestedOneWithoutIncomingTransfersInput
@@ -1174,6 +1234,8 @@ export type TransactionUncheckedCreateWithoutCategoryInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionCreateOrConnectWithoutCategoryInput = {
@@ -1222,6 +1284,8 @@ export type TransactionCreateManyBankAccountInput = {
   creditCardId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionCreateManyDestinationBankAccountInput = {
@@ -1244,6 +1308,8 @@ export type TransactionCreateManyDestinationBankAccountInput = {
   creditCardId?: string | null
   bankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionUpdateWithoutBankAccountInput = {
@@ -1263,6 +1329,8 @@ export type TransactionUpdateWithoutBankAccountInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
   creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
   destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
@@ -1288,6 +1356,8 @@ export type TransactionUncheckedUpdateWithoutBankAccountInput = {
   creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUncheckedUpdateManyWithoutBankAccountInput = {
@@ -1310,6 +1380,8 @@ export type TransactionUncheckedUpdateManyWithoutBankAccountInput = {
   creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUpdateWithoutDestinationBankAccountInput = {
@@ -1329,6 +1401,8 @@ export type TransactionUpdateWithoutDestinationBankAccountInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
   creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
@@ -1354,6 +1428,8 @@ export type TransactionUncheckedUpdateWithoutDestinationBankAccountInput = {
   creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUncheckedUpdateManyWithoutDestinationBankAccountInput = {
@@ -1376,6 +1452,8 @@ export type TransactionUncheckedUpdateManyWithoutDestinationBankAccountInput = {
   creditCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionCreateManyCreditCardInput = {
@@ -1398,6 +1476,8 @@ export type TransactionCreateManyCreditCardInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionUpdateWithoutCreditCardInput = {
@@ -1417,6 +1497,8 @@ export type TransactionUpdateWithoutCreditCardInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.CategoryUpdateOneRequiredWithoutTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
   destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
@@ -1442,6 +1524,8 @@ export type TransactionUncheckedUpdateWithoutCreditCardInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUncheckedUpdateManyWithoutCreditCardInput = {
@@ -1464,6 +1548,8 @@ export type TransactionUncheckedUpdateManyWithoutCreditCardInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionCreateManyCategoryInput = {
@@ -1486,6 +1572,8 @@ export type TransactionCreateManyCategoryInput = {
   bankAccountId?: string | null
   destinationBankAccountId?: string | null
   isTransfer?: boolean
+  receiptKey?: string | null
+  receiptName?: string | null
 }
 
 export type TransactionUpdateWithoutCategoryInput = {
@@ -1505,6 +1593,8 @@ export type TransactionUpdateWithoutCategoryInput = {
   currentInstallment?: Prisma.IntFieldUpdateOperationsInput | number
   installmentGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditCard?: Prisma.CreditCardUpdateOneWithoutTransactionsNestedInput
   bankAccount?: Prisma.BankAccountUpdateOneWithoutTransactionsNestedInput
   destinationBankAccount?: Prisma.BankAccountUpdateOneWithoutIncomingTransfersNestedInput
@@ -1530,6 +1620,8 @@ export type TransactionUncheckedUpdateWithoutCategoryInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
@@ -1552,6 +1644,8 @@ export type TransactionUncheckedUpdateManyWithoutCategoryInput = {
   bankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   destinationBankAccountId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isTransfer?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  receiptKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -1577,6 +1671,8 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   bankAccountId?: boolean
   destinationBankAccountId?: boolean
   isTransfer?: boolean
+  receiptKey?: boolean
+  receiptName?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
   bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
@@ -1604,6 +1700,8 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   bankAccountId?: boolean
   destinationBankAccountId?: boolean
   isTransfer?: boolean
+  receiptKey?: boolean
+  receiptName?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
   bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
@@ -1631,6 +1729,8 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   bankAccountId?: boolean
   destinationBankAccountId?: boolean
   isTransfer?: boolean
+  receiptKey?: boolean
+  receiptName?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
   bankAccount?: boolean | Prisma.Transaction$bankAccountArgs<ExtArgs>
@@ -1658,9 +1758,11 @@ export type TransactionSelectScalar = {
   bankAccountId?: boolean
   destinationBankAccountId?: boolean
   isTransfer?: boolean
+  receiptKey?: boolean
+  receiptName?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "date" | "type" | "userId" | "createdAt" | "updatedAt" | "categoryId" | "paymentMethod" | "status" | "dueDate" | "paidAt" | "installments" | "currentInstallment" | "installmentGroupId" | "creditCardId" | "bankAccountId" | "destinationBankAccountId" | "isTransfer", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "date" | "type" | "userId" | "createdAt" | "updatedAt" | "categoryId" | "paymentMethod" | "status" | "dueDate" | "paidAt" | "installments" | "currentInstallment" | "installmentGroupId" | "creditCardId" | "bankAccountId" | "destinationBankAccountId" | "isTransfer" | "receiptKey" | "receiptName", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   creditCard?: boolean | Prisma.Transaction$creditCardArgs<ExtArgs>
@@ -1709,6 +1811,8 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     bankAccountId: string | null
     destinationBankAccountId: string | null
     isTransfer: boolean
+    receiptKey: string | null
+    receiptName: string | null
   }, ExtArgs["result"]["transaction"]>
   composites: {}
 }
@@ -2156,6 +2260,8 @@ export interface TransactionFieldRefs {
   readonly bankAccountId: Prisma.FieldRef<"Transaction", 'String'>
   readonly destinationBankAccountId: Prisma.FieldRef<"Transaction", 'String'>
   readonly isTransfer: Prisma.FieldRef<"Transaction", 'Boolean'>
+  readonly receiptKey: Prisma.FieldRef<"Transaction", 'String'>
+  readonly receiptName: Prisma.FieldRef<"Transaction", 'String'>
 }
     
 

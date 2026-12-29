@@ -1,6 +1,10 @@
 import { FastifyReply, FastifyRequest } from "fastify";
 import { DeleteTransactionParams } from "../../schemas/transaction.schema";
 import prisma from "../../config/prisma";
+import {
+  deleteReceiptObject,
+  isReceiptStorageConfigured,
+} from "../../services/receiptStorage.service";
 
 
 
@@ -37,6 +41,10 @@ export const deleteTransaction = async (
         id,
       },
     });
+
+    if (transaction.receiptKey && isReceiptStorageConfigured()) {
+      await deleteReceiptObject(transaction.receiptKey);
+    }
 
     reply.status(200).send( { message: "Transaction deleted successfully" });
 
